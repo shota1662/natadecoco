@@ -629,6 +629,24 @@
     color: rgba(255, 255, 255, 0.85);
 }
 
+/* 中止・日程未定など、日付を数字で出せないとき */
+.td-tbd-label {
+    font-size: 30px;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+}
+
+.td-tbd-sub {
+    font-size: 12px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.4;
+    text-align: center;
+    margin-top: 4px;
+}
+
 /* 本文エリア */
 .ticket-body {
     flex: 1;
@@ -881,6 +899,7 @@
     border: 1.5px solid #c9b8f0;
 }
 
+
 /* ===================================
    チケットカード：位置指定（ノッチ用）
    =================================== */
@@ -1026,6 +1045,17 @@
     background-color: #f2f2f2;
     color: #999;
     border: 1.5px solid #ccc;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 12px;
+    border-radius: 10px;
+}
+
+.acc-tbd-badge {
+    display: inline-block;
+    background-color: #e8f6fd;
+    color: #1a6fa0;
+    border: 1.5px solid #9fd9f6;
     font-size: 12px;
     font-weight: bold;
     padding: 2px 12px;
@@ -1213,6 +1243,10 @@
 
     .td-date {
         margin-bottom: 0;
+    }
+
+    .td-tbd-sub {
+        margin-top: 0;
     }
 
     /* 順序：日付(1) → 写真(2) → 本文(3) */
