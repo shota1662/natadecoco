@@ -647,6 +647,16 @@
     margin-top: 4px;
 }
 
+/* Coming soon（次回日程が未定のとき） */
+.td-soon-label {
+    font-size: 17px;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
 /* 本文エリア */
 .ticket-body {
     flex: 1;
