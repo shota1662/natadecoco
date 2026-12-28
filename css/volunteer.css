@@ -123,20 +123,6 @@
     font-weight: 700;
 }
 
-.vol-hero-login {
-    font-size: 13px;
-    color: #516881;
-    text-decoration: underline;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    transition: opacity 0.15s;
-    padding-left: 4px;
-}
-
-.vol-hero-login:hover {
-    opacity: 0.7;
-}
-
 .vol-hero-btn img {
     height: 42px;
     width: auto;
@@ -1194,15 +1180,140 @@
     gap: 14px;
 }
 
-.vol-cta-login {
-    font-size: 14px;
-    color: #516881;
-    text-decoration: underline;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    transition: opacity 0.15s;
+/* エントリーフォーム */
+.vol-entry {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    scroll-margin-top: 100px;
 }
 
-.vol-cta-login:hover {
-    opacity: 0.7;
+.vol-entry-lead {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.9;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+.vol-form {
+    width: 100%;
+    max-width: 640px;
+    background-color: #fff;
+    border: 2px solid #d9eaf4;
+    border-radius: 20px;
+    padding: 40px;
+}
+
+.vol-check-note {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.8;
+    margin: 0 0 10px;
+}
+
+.vol-check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vol-check-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #516881;
+    line-height: 1.6;
+}
+
+.vol-check {
+    display: none;
+}
+
+.vol-check-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #9fd9f6;
+    border-radius: 6px;
+    background-color: #fff;
+    flex-shrink: 0;
+    position: relative;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.vol-check:checked + .vol-check-custom {
+    background-color: #30b9bf;
+    border-color: #30b9bf;
+}
+
+.vol-check:checked + .vol-check-custom::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(45deg);
+}
+
+/* 送信結果メッセージ */
+.vol-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto 32px;
+    padding: 40px 32px;
+    border-radius: 20px;
+    gap: 14px;
+}
+
+.vol-result--success {
+    background: #e8faf8;
+    border: 2px solid #30b9bf;
+}
+
+.vol-result--error {
+    background: #fff0f3;
+    border: 2px solid #fe4c7f;
+}
+
+.vol-result-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #516881;
+    margin: 0;
+}
+
+.vol-result-text {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.9;
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .vol-form {
+        padding: 28px 20px;
+    }
+    .vol-entry-lead {
+        font-size: 14px;
+        text-align: left;
+    }
+    .vol-result {
+        padding: 32px 20px;
+    }
+    .vol-result-title {
+        font-size: 19px;
+    }
+    .vol-result-text {
+        font-size: 14px;
+    }
 }

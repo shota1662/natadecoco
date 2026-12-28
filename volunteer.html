@@ -118,7 +118,7 @@
                                 <div class="mega-img"><img src="img/logo/5.png" alt="CocoSalon"></div>
                                 <div class="mega-body">
                                     <span class="mega-title">CocoSalon</span>
-                                    <span class="mega-desc">オンラインで楽しむ国際交流サロン</span>
+                                    <span class="mega-desc">オンラインで楽しむ国際交流ワークショップ</span>
                                 </div>
                             </a>
                             <a href="kit.html" class="mega-item">
@@ -227,12 +227,9 @@
                     <img src="img/volunteer/8.jpg" alt="ボランティア活動の様子">
                 </div>
                 <div class="vol-hero-btn-wrap">
-                    <a href="https://natadecoco-3jfw.vercel.app/register" target="_blank" rel="noopener noreferrer" class="vol-hero-btn">
+                    <a href="#vol-entry" class="vol-hero-btn">
                         <img src="img/mayu-one.svg" alt="">
                         <span>エントリーはこちら</span>
-                    </a>
-                    <a href="https://natadecoco-3jfw.vercel.app/login" target="_blank" rel="noopener noreferrer" class="vol-hero-login">
-                        既存メンバーのログインはこちら
                     </a>
                 </div>
             </div>
@@ -566,16 +563,19 @@
                         <div class="vol-flow-step-v-body">
                             <p class="vol-flow-text-v">月１回程度のボランティア説明会を行っていますので、初めて参加される方はこちらにご参加ください。</p>
                             <div class="vol-flow-schedule">
-                                <p class="vol-flow-schedule-head">【2026年の説明会予定】</p>
+                                <p class="vol-flow-schedule-head">【2027年の説明会予定】</p>
                                 <ul class="vol-flow-schedule-list">
-                                    <li>5/6（祝）20:00-20:45　オンライン</li>
-                                    <li>6/1（月）20:00-20:45　オンライン</li>
-                                    <li>7/6（月）20:00-20:45　オンライン</li>
-                                    <li>8/3（月）20:00-20:45　オンライン</li>
-                                    <li>9/7（月）20:00-20:45　オンライン</li>
-                                    <li>10/5（月）20:00-20:45　オンライン</li>
-                                    <li>11/2（月）20:00-20:45　オンライン</li>
-                                    <li>12/7（月）20:00-20:45　オンライン</li>
+                                    <li>2/1（月）20:00-20:45　オンライン</li>
+                                    <li>3/1（月）20:00-20:45　オンライン</li>
+                                    <li>4/5（月）20:00-20:45　オンライン</li>
+                                    <li>5/3（祝）20:00-20:45　オンライン</li>
+                                    <li>6/7（月）20:00-20:45　オンライン</li>
+                                    <li>7/5（月）20:00-20:45　オンライン</li>
+                                    <li>8/2（月）20:00-20:45　オンライン</li>
+                                    <li>9/6（月）20:00-20:45　オンライン</li>
+                                    <li>10/4（月）20:00-20:45　オンライン</li>
+                                    <li>11/1（月）20:00-20:45　オンライン</li>
+                                    <li>12/6（月）20:00-20:45　オンライン</li>
                                 </ul>
                                 <p class="vol-flow-schedule-note">*日時変更の可能性あり。予定が合わない場合には個別対応も可能ですので、ご相談ください。</p>
                             </div>
@@ -615,18 +615,141 @@
                     <div class="vol-flow-photo-item"><img src="img/volunteer/37.jpg" alt="ボランティア活動の様子"></div>
                 </div>
 
-                <!-- エントリーCTA -->
-                <div class="vol-cta" id="vol-entry">
+                <!-- エントリーフォーム -->
+                <div class="vol-entry" id="vol-entry">
                     <p class="vol-cta-text">一緒に子どもたちの笑顔をつくりましょう！</p>
-                    <div class="vol-cta-btn-group">
-                        <a href="https://natadecoco-3jfw.vercel.app/register" target="_blank" rel="noopener noreferrer" class="vol-cta-btn">
-                            <img src="img/mayu-one.svg" alt="">
-                            <span>エントリーはこちら</span>
-                        </a>
-                        <a href="https://natadecoco-3jfw.vercel.app/login" target="_blank" rel="noopener noreferrer" class="vol-cta-login">
-                            既存メンバーのログインはこちら
-                        </a>
+                    <p class="vol-entry-lead">下記フォームにご記入のうえ送信してください。折り返し、説明会のご案内をお送りします。</p>
+
+                    <!-- 送信完了 / エラーメッセージ -->
+                    <div id="vol-sent-msg" class="vol-result vol-result--success" style="display:none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#30b9bf" width="40" height="40"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4-4 1.41-1.41L10 13.67l6.59-6.59L18 8.5l-8 8z"/></svg>
+                        <p class="vol-result-title">送信が完了しました</p>
+                        <p class="vol-result-text">エントリーありがとうございます。<br>担当者より説明会のご案内をお送りします。</p>
                     </div>
+                    <div id="vol-error-msg" class="vol-result vol-result--error" style="display:none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fe4c7f" width="40" height="40"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                        <p class="vol-result-title">送信に失敗しました</p>
+                        <p class="vol-result-text">お手数ですが、しばらく経ってから再度お試しください。<br>改善しない場合は info@natadecoco.org まで直接ご連絡ください。</p>
+                    </div>
+
+                    <form class="vol-form" id="volunteerForm">
+
+                        <!-- honeypot: botが自動入力するが人間には見えない -->
+                        <div style="display:none;" aria-hidden="true">
+                            <input type="text" name="website" id="vol-website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="form-row">
+                            <label class="form-label" for="vol-name">氏名<span class="form-required">必須</span></label>
+                            <input class="form-input" type="text" id="vol-name" name="name" placeholder="例）山田 太郎" required>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="form-label" for="vol-email">メールアドレス<span class="form-required">必須</span></label>
+                            <input class="form-input" type="email" id="vol-email" name="email" placeholder="例）example@mail.com" required>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="form-label" for="vol-birthdate">生年月日<span class="form-required">必須</span></label>
+                            <input class="form-input" type="date" id="vol-birthdate" name="birthdate" required>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="form-label" for="vol-residence">居住地<span class="form-required">必須</span></label>
+                            <input class="form-input" type="text" id="vol-residence" name="residence" placeholder="例）東京都千代田区" required>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="form-label" for="vol-affiliation">所属<span class="form-optional">任意</span></label>
+                            <input class="form-input" type="text" id="vol-affiliation" name="affiliation" placeholder="例）〇〇大学２年／株式会社△△">
+                        </div>
+
+                        <div class="form-row">
+                            <span class="form-label">関心事項<span class="form-optional">任意</span></span>
+                            <p class="vol-check-note">興味のある活動をお選びください（複数選択可）。</p>
+                            <div class="vol-check-group">
+                                <label class="vol-check-label">
+                                    <input type="checkbox" class="vol-check" name="interest" value="イベント運営補助">
+                                    <span class="vol-check-custom"></span>
+                                    イベント運営補助
+                                </label>
+                                <label class="vol-check-label">
+                                    <input type="checkbox" class="vol-check" name="interest" value="ワークショップ補助">
+                                    <span class="vol-check-custom"></span>
+                                    ワークショップ補助
+                                </label>
+                                <label class="vol-check-label">
+                                    <input type="checkbox" class="vol-check" name="interest" value="CocoSalonファシリテーター">
+                                    <span class="vol-check-custom"></span>
+                                    CocoSalonファシリテーター（オンライン）
+                                </label>
+                                <label class="vol-check-label">
+                                    <input type="checkbox" class="vol-check" name="interest" value="SNS・広報">
+                                    <span class="vol-check-custom"></span>
+                                    SNS・広報
+                                </label>
+                                <label class="vol-check-label">
+                                    <input type="checkbox" class="vol-check" name="interest" value="教材開発サポート">
+                                    <span class="vol-check-custom"></span>
+                                    教材開発サポート
+                                </label>
+                                <label class="vol-check-label">
+                                    <input type="checkbox" class="vol-check" name="interest" value="記録・撮影">
+                                    <span class="vol-check-custom"></span>
+                                    記録・撮影
+                                </label>
+                                <label class="vol-check-label">
+                                    <input type="checkbox" class="vol-check" name="interest" value="まだ決めていない・相談したい">
+                                    <span class="vol-check-custom"></span>
+                                    まだ決めていない・相談したい
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="form-label" for="vol-briefing">希望する説明会日<span class="form-required">必須</span></label>
+                            <div class="form-select-wrap">
+                                <select class="form-select" id="vol-briefing" name="briefing" required>
+                                    <option value="" disabled selected>選択してください</option>
+                                    <option value="2027-02-01">2/1（月）20:00-20:45</option>
+                                    <option value="2027-03-01">3/1（月）20:00-20:45</option>
+                                    <option value="2027-04-05">4/5（月）20:00-20:45</option>
+                                    <option value="2027-05-03">5/3（祝）20:00-20:45</option>
+                                    <option value="2027-06-07">6/7（月）20:00-20:45</option>
+                                    <option value="2027-07-05">7/5（月）20:00-20:45</option>
+                                    <option value="2027-08-02">8/2（月）20:00-20:45</option>
+                                    <option value="2027-09-06">9/6（月）20:00-20:45</option>
+                                    <option value="2027-10-04">10/4（月）20:00-20:45</option>
+                                    <option value="2027-11-01">11/1（月）20:00-20:45</option>
+                                    <option value="2027-12-06">12/6（月）20:00-20:45</option>
+                                    <option value="individual">日程が合わない（個別に相談したい）</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="form-label" for="vol-message">質問・ご連絡事項<span class="form-optional">任意</span></label>
+                            <textarea class="form-textarea" id="vol-message" name="message" rows="5" placeholder="ご質問や、活動にあたって気になることがあればご記入ください。"></textarea>
+                        </div>
+
+                        <div class="form-privacy">
+                            <a href="privacy.html" class="privacy-link" target="_blank">個人情報保護方針</a>
+                            をお読みいただき、同意のうえ送信してください。
+                            <label class="privacy-check-label">
+                                <input type="checkbox" class="privacy-check" id="vol-privacy" name="privacy" required>
+                                <span class="privacy-check-custom"></span>
+                                個人情報保護方針に同意する
+                            </label>
+                        </div>
+
+                        <div class="form-submit-area">
+                            <button type="submit" class="btn-submit">
+                                <img src="img/mayu-one.svg" alt="">
+                                <span>エントリーする</span>
+                            </button>
+                        </div>
+
+                    </form>
                 </div>
 
             </div>
@@ -697,7 +820,7 @@
                 <div class="footer-col footer-col--contact">
                     <p class="footer-col-title">Access</p>
                     <address class="footer-address">
-                        〒106-0093<br>
+                        〒102-0093<br>
                         東京都千代田区平河町１－６－１５　USビル８F<br>
                         <a href="mailto:info@natadecoco.org">info@natadecoco.org</a>
                     </address>
@@ -723,16 +846,50 @@
         </div>
     </footer>
 
-<script>
-(function() {
-    var photos = ['3.jpg','8.jpg','11.jpg','13.jpg','17.jpg','18.jpg','19.jpg','23.jpg'];
-    var shuffled = photos.sort(function() { return Math.random() - 0.5; }).slice(0, 3);
-    var html = shuffled.map(function(p) {
-        return '<img src="img/volunteer/' + p + '" alt="活動の様子" class="vol-gallery-photo">';
-    }).join('');
-    document.getElementById('volGallery').innerHTML = html;
-})();
-</script>
+    <script>
+    document.getElementById('volunteerForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const form = e.target;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const submitSpan = submitBtn.querySelector('span');
+        submitBtn.disabled = true;
+        submitSpan.textContent = '送信中...';
+
+        function showResult(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'flex';
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ハニーポットチェック：値が入っていたらbotと判定して送信せず成功に見せる
+        if (document.getElementById('vol-website').value) {
+            form.style.display = 'none';
+            showResult('vol-sent-msg');
+            return;
+        }
+
+        const formData = new FormData(form);
+        const obj = { formType: 'volunteer' };
+        formData.forEach(function(v, k) { obj[k] = v; });
+        // 関心事項は複数選択のため、まとめて1項目にする
+        obj.interest = formData.getAll('interest').join('、');
+
+        try {
+            await fetch('https://script.google.com/macros/s/AKfycbwMcxbx7N8vb_5j_5rkssjm9bxRlJLQwYHUGEHxVgI3Cd3ZwNH0KBQLbwMIR-lWNoVa-g/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(obj),
+                headers: { 'Content-Type': 'text/plain;charset=UTF-8' }
+            });
+            form.style.display = 'none';
+            showResult('vol-sent-msg');
+        } catch {
+            showResult('vol-error-msg');
+            submitBtn.disabled = false;
+            submitSpan.textContent = 'エントリーする';
+        }
+    });
+    </script>
 </body>
 </html>
 

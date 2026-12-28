@@ -68,6 +68,7 @@ function getFormLabel(formType) {
   if (formType === "camp-20260530")   return "世界探求キャンプ(5/30-31)";
   if (formType === "class-20260718") return "子どもたちの文化交流教室(7/18)";
   if (formType === "contact")        return "お問い合わせ";
+  if (formType === "volunteer")      return "ボランティアエントリー";
   return formType;
 }
 
@@ -92,6 +93,28 @@ function sendAutoReply(email, name, formType, data) {
       (data.org ? "学校・団体名：" + data.org : ""),
       "種別：" + (data.category || ""),
       (data.message || ""),
+      sep,
+      "NPO法人ナタデココ",
+      "info@natadecoco.org"
+    ]);
+
+  } else if (formType === "volunteer") {
+    subject = "[NPOナタデココ] ボランティアエントリーを受け付けました";
+    body = buildBody([
+      name + " 様",
+      "",
+      "ボランティアへのエントリーありがとうございます。",
+      "ご希望の説明会について、担当者より詳細をご案内いたします。",
+      "お会いできるのを楽しみにしております。",
+      sep,
+      "氏名：" + name,
+      "メール：" + (data.email || ""),
+      "生年月日：" + (data.birthdate || ""),
+      "居住地：" + (data.residence || ""),
+      (data.affiliation ? "所属：" + data.affiliation : ""),
+      (data.interest ? "関心事項：" + data.interest : ""),
+      "希望する説明会日：" + (data.briefing || ""),
+      (data.message ? "質問・ご連絡事項：" + data.message : ""),
       sep,
       "NPO法人ナタデココ",
       "info@natadecoco.org"
