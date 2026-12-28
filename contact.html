@@ -392,6 +392,9 @@
     </footer>
 
     <script>
+    // ページ表示からの経過時間をbot判定に使う（GAS側で3秒未満を弾く）
+    const pageLoadedAt = Date.now();
+
     document.getElementById('contactForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         const form = e.target;
@@ -412,6 +415,7 @@
         const formData = new FormData(form);
         const obj = { formType: 'contact' };
         formData.forEach(function(v, k) { obj[k] = v; });
+        obj.elapsedMs = Date.now() - pageLoadedAt;
 
         try {
             await fetch('https://script.google.com/macros/s/AKfycbwMcxbx7N8vb_5j_5rkssjm9bxRlJLQwYHUGEHxVgI3Cd3ZwNH0KBQLbwMIR-lWNoVa-g/exec', {

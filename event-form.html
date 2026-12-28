@@ -375,6 +375,11 @@
 
             <form id="eventForm">
 
+                <!-- honeypot: botが自動入力するが人間には見えない -->
+                <div style="display:none;" aria-hidden="true">
+                    <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+                </div>
+
                 <!-- ① イベント選択 -->
                 <div class="form-card">
                     <label class="form-label" for="eventSelect">
@@ -510,6 +515,9 @@
 (function () {
     var GAS_URL = 'https://script.google.com/macros/s/AKfycbz1-CaKFwDWXjkBUC9N8FxdSHxD_qohXojm35u7qD3yXZDwvk1YIq1Quel5ZV5-CZqn0w/exec';
 
+    // ページ表示からの経過時間をbot判定に使う（GAS側で3秒未満を弾く）
+    var pageLoadedAt = Date.now();
+
     var gradeOptions = [
         { value: '', label: '選択してください' },
         { value: 'preschool', label: '未就学児' },
@@ -632,10 +640,20 @@
         var form = e.target;
         submitBtn.disabled = true;
         submitBtn.textContent = '送信中...';
+
+        // ハニーポットチェック：値が入っていたらbotと判定して送信せず成功に見せる
+        if (document.getElementById('website').value) {
+            form.style.display = 'none';
+            document.getElementById('sent-title').textContent = '申し込みを受け付けました';
+            document.getElementById('sent-msg').style.display = 'block';
+            return;
+        }
+
         try {
             var formData = new FormData(form);
             var obj = { formType: eventSel.value };
             formData.forEach(function(v, k) { obj[k] = v; });
+            obj.elapsedMs = Date.now() - pageLoadedAt;
             await fetch(GAS_URL, {
                 method: 'POST',
                 body: JSON.stringify(obj),

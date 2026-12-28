@@ -1,6 +1,27 @@
 var ADMIN_EMAIL = "ここに運営のメールアドレスを入力";
 var EVENT_SHEET_ID = "イベント用スプレッドシートのIDを入力";
 var CONTACT_SHEET_ID = "お問い合わせ用スプレッドシートのIDを入力";
+
+// ページ表示から送信までに最低限かかるはずの時間（ミリ秒）
+var MIN_SUBMIT_MS = 3000;
+
+/**
+ * botからの送信かどうかを判定する。
+ * フォーム側のJavaScriptだけで弾くと、このWebアプリのURLに直接POSTされた場合に
+ * 素通りしてしまうため、サーバー側でも同じ判定を行う。
+ */
+function isSpam(data) {
+  // ハニーポット：人間には見えない項目。値が入っていればbot
+  if (data.website) return true;
+
+  // 経過時間：フォームを経由しない直接POSTはelapsedMsを持たない。
+  // 人間が数秒かけて入力するのに対し、botは即座に送信する。
+  var elapsed = Number(data.elapsedMs);
+  if (!isFinite(elapsed) || elapsed < MIN_SUBMIT_MS) return true;
+
+  return false;
+}
+
 function verifyTurnstile(token) {
   if (!token) return false;
   var secret = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET_KEY');
@@ -18,6 +39,16 @@ function verifyTurnstile(token) {
 function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
+
+    // スパム判定。botには成功したように見せ、保存も通知も行わない
+    if (isSpam(data)) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ result: "success" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    // 判定用の値はスプレッドシートに残さない（既存の列構成を変えないため）
+    delete data.elapsedMs;
+
     var formType = data.formType || "unknown";
     var email = data.email || "";
     var name = data.parentName || data.name || "";

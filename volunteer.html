@@ -847,6 +847,9 @@
     </footer>
 
     <script>
+    // ページ表示からの経過時間をbot判定に使う（GAS側で3秒未満を弾く）
+    const pageLoadedAt = Date.now();
+
     document.getElementById('volunteerForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         const form = e.target;
@@ -873,6 +876,7 @@
         formData.forEach(function(v, k) { obj[k] = v; });
         // 関心事項は複数選択のため、まとめて1項目にする
         obj.interest = formData.getAll('interest').join('、');
+        obj.elapsedMs = Date.now() - pageLoadedAt;
 
         try {
             await fetch('https://script.google.com/macros/s/AKfycbwMcxbx7N8vb_5j_5rkssjm9bxRlJLQwYHUGEHxVgI3Cd3ZwNH0KBQLbwMIR-lWNoVa-g/exec', {
