@@ -752,3 +752,52 @@
         justify-content: center;
     }
 }
+
+/* ===================================
+   提供終了のお知らせ (End of service)
+   =================================== */
+.kit-end-text {
+    font-size: 15px;
+    color: #516881;
+    line-height: 2;
+    margin: 0 0 20px;
+}
+
+.kit-end-links {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 28px 0 0;
+    padding: 0;
+}
+
+.kit-end-links a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    background: #f6fbfe;
+    border: 1px solid #d8eef9;
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.kit-end-links a:hover {
+    background: #eaf6fd;
+    transform: translateY(-2px);
+}
+
+.kit-end-link-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #1e3a5a;
+    line-height: 1.5;
+}
+
+.kit-end-link-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.8;
+}
